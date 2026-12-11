@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f0">
+  <meta name="application-name" content="ゴルフ練習帳">
+  <title>ゴルフ練習帳をスマホで開く</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root { color-scheme: light; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      background: #f4f6f0;
+      color: #153d31;
+      font-family: system-ui, "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+    }
+    main {
+      inline-size: min(100%, 36rem);
+      text-align: center;
+      padding: clamp(1rem, 3vw, 2rem);
+      border: 1px solid #d9e2d8;
+      border-radius: 1.25rem;
+      background: #fff;
+    }
+    h1 { margin: 0; font-size: clamp(1.4rem, 4vw, 2rem); line-height: 1.45; }
+    p { margin: .55rem 0 0; font-size: 1rem; line-height: 1.6; color: #3b5048; }
+    img {
+      display: block;
+      inline-size: min(100%, 29.375rem);
+      block-size: auto;
+      margin: .5rem auto;
+    }
+    a { color: #174c3d; font-weight: 650; text-underline-offset: .24em; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: .35rem; }
+    @media print {
+      body { display: block; background: #fff; }
+      main { margin: 0 auto; border: 0; }
+      img { max-width: 110mm; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>ゴルフ練習帳をスマホで開く</h1>
+    <p>スマホのカメラでQRコードを読み取ってください。</p>
+    <img src="qr.png" width="516" height="516" alt="GitHub Pagesでゴルフ練習帳を開くQRコード">
+    <a href="./">この端末で練習帳を開く</a>
+  </main>
+</body>
+</html>

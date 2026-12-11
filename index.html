@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#143f32">
+  <meta name="application-name" content="ゴルフ練習帳">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="ゴルフ練習帳">
+  <meta name="description" content="BONGOLFのレッスンをクラブや悩みから引ける、自分用のゴルフ練習帳。">
+  <title>わたしのゴルフ練習帳</title>
+  <link rel="icon" href="flag.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="lessons.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="pwa.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#results">レッスンに移動</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V3m0 1c4-3 7 3 13 0l-2.3 3.6L19 11c-5 3-9-3-13 0"/><path d="M3 21h7"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2zm0 12a2 2 0 0 1 2-2h13M8 3v12"/></symbol>
+    <symbol id="i-library" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="15" width="7" height="6" rx="1.5"/><rect x="14" y="15" width="7" height="6" rx="1.5"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 20V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v15L12 16.6z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.7" cy="10.7" r="6.6"/><path d="m16 16 4.6 4.6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4.8 11.6 7.1L8 19.2z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 6.8v5.6l3.7 2.3"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M13 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7"/><path d="m10 13 8.9-8.9a1.5 1.5 0 0 1 2.1 2.1l-8.9 8.9-3.1 1z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3.5"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  </svg>
+  <header class="site-head">
+    <div class="head-inner">
+      <a href="#lessons" class="brand" aria-label="わたしのゴルフ練習帳 ホーム"><img src="flag.svg" alt="" width="39" height="39"><span>ゴルフ練習帳</span></a>
+      <nav aria-label="メインメニュー">
+        <a id="nav-lessons" class="nav-link" href="#lessons" aria-current="page"><svg class="ico"><use href="#i-library"/></svg>レッスン一覧</a>
+        <a id="nav-notes" class="nav-link" href="#notes"><svg class="ico"><use href="#i-book"/></svg>マイノート<span class="nav-count" id="notes-count" hidden></span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="layout">
+    <p id="offline-banner" class="offline-banner" role="status" hidden>オフラインです。レッスンの要点と練習メモを利用できます。動画は通信できるときに再生してください。</p>
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="hero-source"><span class="source-rule"></span>BONGOLF レッスン集</p>
+        <h1 id="hero-title">今日の練習を探す</h1>
+        <form id="search-form" class="search-box" role="search">
+          <svg class="ico search-ico" aria-hidden="true"><use href="#i-search"/></svg>
+          <label for="q" class="sr">クラブや悩みで検索</label>
+          <input id="q" type="search" placeholder="クラブや悩みで検索" autocomplete="off" enterkeyhint="search">
+          <button class="search-submit" type="submit">検索</button>
+        </form>
+        <div class="quick" aria-label="よく使うキーワード"><span>悩みから</span><button type="button" data-query="スライス">スライス</button><button type="button" data-query="ダフリ">ダフリ</button><button type="button" data-query="距離感">距離感</button></div>
+      </div>
+    </section>
+    <section id="notes-intro" class="notes-intro" hidden>
+      <span class="notes-mark"><svg class="ico"><use href="#i-book"/></svg></span>
+      <div><h1>マイノート</h1><p>保存したレッスンと、自分で書いた練習メモを見返せます。</p></div>
+    </section>
+    <section id="results" aria-labelledby="results-title" tabindex="-1">
+      <div class="section-head"><h2 id="results-title">レッスン一覧</h2><span id="result-count" class="result-count" role="status"></span>
+        <button type="button" id="install-open" class="install-open" aria-haspopup="dialog" hidden>アプリを追加</button>
+      </div>
+      <div id="categories" class="categories" role="group" aria-label="テーマで絞り込み"></div>
+      <div id="search-status" hidden><span id="condition-text"></span><button type="button" id="clear-filters">絞り込みを解除</button></div>
+      <div id="cards" class="cards"></div>
+      <div id="empty" class="empty" hidden><svg class="ico"><use href="#i-book"/></svg><h3 id="empty-title"></h3><p id="empty-message"></p><button type="button" id="empty-action" class="outline-btn"></button></div>
+      <div class="load-area"><button type="button" id="load-more" class="outline-btn" hidden><svg class="ico"><use href="#i-plus"/></svg><span></span></button></div>
+    </section>
+    <noscript>レッスンを検索するにはJavaScriptを有効にしてください。<a href="https://www.youtube.com/@bonchangolf/videos">BONGOLFの公式動画一覧</a></noscript>
+  </main>
+  <footer>
+    <div class="foot-inner">
+      <div><p class="foot-name"><svg class="ico"><use href="#i-lock"/></svg>自分用のゴルフ練習帳</p>
+      <p>動画出典 <a href="https://www.youtube.com/@bonchangolf" target="_blank" rel="noopener noreferrer">BONGOLF（YouTube）</a>　選定・編集 2026年12月11日</p>
+      <p id="offline-status" role="status"></p></div>
+      <details><summary>この練習帳について</summary>
+      <p>動画を選んで短く整理した個人用の非公式ノートです。各レッスンの「見どころ・メモ」で正式な動画タイトルと参照情報を確認できます。再生位置は説明が始まるおおよその目安です。</p>
+      <p id="storage-info">しおりと練習メモは、この端末に記録されます。ブラウザとホーム画面のアプリでは、保存場所が分かれることがあります。</p>
+      <p>表紙写真 <a href="https://unsplash.com/photos/golf-course-green-with-sand-bunkers-ytqf6yCHmXY" target="_blank" rel="noopener noreferrer" lang="en">Jono Redfern / Unsplash</a></p></details>
+    </div>
+  </footer>
+  <template id="card-template">
+    <article class="lesson-card">
+      <div class="card-top"><span class="category-label"></span><button type="button" class="save-btn icon-btn"><svg class="ico" aria-hidden="true"><use href="#i-bookmark"/></svg></button></div>
+      <div class="card-main"><h3><button class="title-btn" type="button"></button></h3>
+        <a class="thumb" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-video"/></svg><img loading="lazy" alt="" referrerpolicy="no-referrer"><span class="duration"></span></a>
+      </div>
+      <p class="card-summary"></p><p class="card-memo" hidden></p>
+      <div class="card-foot"><a class="watch" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span></span></a><button type="button" class="more-btn">見どころ・メモ</button></div>
+    </article>
+  </template>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="dialog-head"><span id="detail-category" class="category-label"></span><button id="close-dialog" type="button" class="icon-btn" aria-label="閉じる" autofocus><svg class="ico"><use href="#i-close"/></svg></button></div>
+    <div class="dialog-scroll">
+      <h2 id="detail-title"></h2><p id="detail-summary"></p>
+      <h3 class="subhead">動画の見どころ</h3><ul id="chapters" class="chapters"></ul>
+      <div class="practice"><h3><svg class="ico"><use href="#i-target"/></svg>練習で試すこと</h3><p id="practice-text"></p></div>
+      <label for="memo" class="subhead memo-label"><svg class="ico"><use href="#i-note"/></svg>自分の練習メモ</label>
+      <textarea id="memo" rows="3" placeholder="打ってみた感覚や、次に確かめたいこと"></textarea>
+      <p class="memo-feedback" id="memo-feedback" aria-live="polite"></p>
+      <div class="source-info"><h3>元の動画</h3><a id="original" target="_blank" rel="noopener noreferrer"></a><p id="meta"></p><p id="reference"></p></div>
+    </div>
+  </dialog>
+  <dialog id="install-dialog" aria-labelledby="install-title">
+    <div class="dialog-head"><h2 id="install-title">練習帳をアプリに追加</h2><button type="button" id="install-close" class="icon-btn" aria-label="閉じる" autofocus><svg class="ico"><use href="#i-close"/></svg></button></div>
+    <div class="dialog-scroll install-body">
+      <button type="button" id="install-native" class="outline-btn" hidden>この端末にインストール</button>
+      <div id="install-ios"><h3>iPhone・iPad</h3><p>Safariでこのページを開き、共有メニューから「ホーム画面に追加」を選びます。「Webアプリとして開く」が表示されたらオンにして「追加」を押してください。</p></div>
+      <div id="install-other"><h3>Android・パソコン</h3><p>ChromeまたはEdgeのアドレスバーやメニューから、アプリのインストールまたはホーム画面への追加を選びます。</p></div>
+      <p><a href="qr.html">スマホで開くQRコードを表示</a></p>
+      <p class="install-offline-tip">追加後、通信できる状態でアイコンから一度開いてください。ページ下部に「オフラインで利用できます」と表示されたら準備完了です。</p>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
